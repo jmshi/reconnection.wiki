@@ -4,7 +4,7 @@ The Shearing box module can be switched on with -sh option:
     > python configure.py -sh
 
 ### Input File
-The default shearing box setup requires the x1 (radial) direction to be shearing periodic, i.e. f(x,y,z) = f(x+L<sub>x</sub>,y-q\Omega L<sub>x</sub>, z), where f(x,y,z) is a given variable, L<sub>x</sub> is the x1 （radial) extent of the computational domain, q is the shearing rate, and \Omega is the local orbital frequency. It also asks x2(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the <mesh> block as follows:
+The default shearing box setup requires the x1 (radial) direction to be shearing periodic, i.e. f(x,y,z) = f(x+L<sub>x</sub>,y-q\Omega L<sub>x</sub>, z), where f(x,y,z) is a given variable, L<sub>x</sub> is the x1 (radial) extent of the computational domain, q is the shearing rate, and \Omega is the local orbital frequency. It also asks x2(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the <mesh> block as follows:
 
 
     <mesh>
@@ -19,6 +19,8 @@ The x3(vertical) boundaries may vary as the user's need. The other necessary she
     Omega0     = 1.0             # orbital frequency
     qshear     = 1.5             # shearing rate
     shboxcoord = 1               # 1: default x-y shear; 2: 2D x-z case 
+
+By default, shboxcoord is set to 1, i.e. shear in the x1-x2 (or horizontal x-y) plane; for 2D simulations in the vertical x-z plane, set shboxcoord = 2, please switch ix1_bc/ox1_bc to user defined boundary types (see pgen/hb3.cpp for examples).
 
 ##### Example 1:
 The linear-wave propagation test on a single core without magnetic fields using the HLLC approximate Riemann solver:
