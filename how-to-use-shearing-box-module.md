@@ -25,6 +25,7 @@ By default, the extra parameter shboxcoord is set to 1, i.e. shear in the x1-x2 
 
 ##### Example 1:
 The 2D MRI test in x-z plane (shear velocity perpendicular to the plane):
+
     > python configure.py -b -sh --prob=hb3 --flux=hlld 
 
 ##### Example 2:
