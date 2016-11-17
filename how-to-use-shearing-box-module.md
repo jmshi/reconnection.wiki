@@ -4,7 +4,7 @@ The Shearing box module can be switched on with -sh option:
     > python configure.py -sh
 
 ### Input File
-The default shearing box setup requires the x1 (radial) direction to be shearing periodic, i.e. f(x,y,z) = f(x+L<sub>x</sub>,y-q\Omega L<sub>x</sub>, z), where f(x,y,z) is a given variable, L<sub>x</sub> is the x1 (radial) extent of the computational domain, q is the shearing rate, and \Omega is the local orbital frequency. It also asks x2(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the <mesh> block as follows:
+The default shearing box setup requires the x1 (radial) direction to be shearing periodic, i.e. f(x, y, z) = f(x+L<sub>x</sub>, y-q\Omega L<sub>x</sub>, z), where f(x, y, z) is a given variable, L<sub>x</sub> is the x1 (radial) extent of the computational domain, q is the shearing rate, and \Omega is the local orbital frequency. It also asks x2(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the <mesh> block as follows:
 
 
     <mesh>
@@ -26,15 +26,15 @@ By default, the extra parameter shboxcoord is set to 1, i.e. shear in the x1-x2 
 ##### Example 1:
 The 2D MRI test in x-z plane (shear velocity perpendicular to the plane):
 
-    > python configure.py -b -sh --prob=hb3 --flux=hlld 
+    > python configure.py -b -sh --prob=hb3 --flux=hlld --eos=isothermal
 
 ##### Example 2:
 The 2D hydro shearing sheet test:
 
-    > python configure.py -sh --prob=ssheet --flux=hlle 
+    > python configure.py -sh --prob=ssheet --flux=hlle --eos=isothermal
 
 ##### Example 3:
 The 3D MRI/shwave test:
 
-    > python configure.py -b -sh --prob=hgb --flux=hlld -mpi
+    > python configure.py -b -sh --prob=hgb --flux=hlld --eos=isothermal -mpi 
 
