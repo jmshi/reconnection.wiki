@@ -36,5 +36,5 @@ The 2D hydro shearing sheet test:
 ##### Example 3:
 The 3D MRI/shwave test:
 
-    > python configure.py -b -sh --prob=hgb --flux=hlld --eos=isothermal -mpi 
+    > python configure.py -b -sh --prob=hgb --flux=hlld --eos=isothermal 
 
