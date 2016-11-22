@@ -38,3 +38,4 @@ The 3D MRI/shwave test:
 
     > python configure.py -b -sh --prob=hgb --flux=hlld --eos=isothermal 
 
+Note: mesh refinement in shearing box is not implemented yet.
